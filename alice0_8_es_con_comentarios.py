@@ -4,47 +4,40 @@ import random
 
 opciones_de_reglas_adicionales = ["Chishiya", "Usagi", "Aguni"]
 reglas_adicionales = []
-
+texto_tutorial = [
+    "los 5 jugadores elegiran un numero entre 0 y 100 en un lapso de 1 minuto",
+    "El Rey de Diamantes calculara la media aritmetica de los numeros elegidos.",
+    "Despues, el Rey de Diamantes multiplicara esta media por 0.8",
+    "El numero mas cercano al resultado final sera el ganador de la ronda",
+    "Se restara un punto a los cuatro jugadores perdedores",
+    "todos los jugadores empiezan el juego con 0 puntos",
+    "una vez que un jugador llega a -10 puntos o menos sera eliminado del juego",
+    "cada vez que un jugador es eliminado se agregara una nueva regla al azar"
+]
+texto_reglas = [
+    "Reglas adicionales (se eligen al azar despues de que muere un jugador):",
+    "",
+    "Chishiya: si un jugador elige el 0 como su numero, el otro jugador ganara si elige el 100",
+    "Usagi: Si dos o mas jugadores eligen el mismo numero, cada uno perdera un punto",
+    "Aguni: acertar el numero exacto hara que los demas jugadores pierdan 2 puntos en vez de 1",
+    ""
+]
 
 def limpiar_pantalla():
     os.system("cls" if os.name == "nt" else "clear")
 
 def tutorial():
-    alice = ""
     limpiar_pantalla()
-    print("los 5 jugadores elegiran un numero entre 0 y 100 en un lapso de 1 minuto")
-    input()
-    print("El Rey de Diamantes calculara la media aritmetica de los numeros elegidos.")
-    input()
-    print("Despues, el Rey de Diamantes multiplicara esta media por 0.8")
-    input()
-    print("El numero mas cercano al resultado final sera el ganador de la ronda")
-    input()
-    print("Se restara un punto a los cuatro jugadores perdedores")
-    input()
-    print("todos los jugadores empiezan el juego con 0 puntos")
-    input()
-    print("una vez que un jugador llega a -10 puntos o menos sera eliminado del juego")
-    input()
-    print("cada vez que un jugador es eliminado se agregara una nueva regla al azar")
-    input()
-    limpiar_pantalla()
-    print("Reglas adicionales (se eligen al azar despues de que muere un jugador): ")
-    print()
-    print("Chishiya: si un jugador elige el 0 como su numero, el otro jugador ganara si elige el 100")
-    print("Usagi: Si dos o mas jugadores eligen el mismo numero, cada uno perdera un punto")
-    print("Aguni: acertar el numero exacto hara que los demas jugadores pierdan 2 puntos en vez de 1")
-    print("")
-    while alice != "alice":
-        alice = input("escribe 'alice' si ya terminaste de leer las reglas ").lower()
+    for i in range(len(texto_tutorial)):
+        input(texto_tutorial[i])
+
+    reglas_adicionales_descripcion()
     
 def reglas_adicionales_descripcion():
+    for i in range(len(texto_reglas)):
+            print(texto_reglas[i])
+
     alice = ""
-    print("")
-    print("Chishiya: si un jugador elige el 0 como su numero, el otro jugador ganara si elige el 100")
-    print("Usagi: Si dos o mas jugadores eligen el mismo numero, cada uno perdera un punto")
-    print("Aguni: acertar el numero exacto hara que los demas jugadores pierdan 2 puntos en vez de 1")
-    print("")
     while alice != "alice":
         alice = input("escribe 'alice' si ya terminaste de leer las reglas ").lower()
 
@@ -259,7 +252,6 @@ def mostrar_ganador(ronda, nombres, puntos, reglas_adicionales, opciones_de_regl
 
 def main():
     limpiar_pantalla()
-    alice=""
     print("Bienvenido a certamen")
     opcion = 0
     while opcion !=1 and opcion != 2:
